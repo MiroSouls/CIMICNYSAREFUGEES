@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="slides-format" content="viewport">
+    <title>Migracja uchodźców z Czech do Powiatu Nyskiego – ujęcie CIMIC/UNHCR</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style type="text/tailwindcss">
+        @theme {
+            --color-bg: #020617;
+            --color-bg-deep: #020617;
+            --color-surface: #0f172a;
+            --color-text: #e2e8f0;
+            --color-text-secondary: #cbd5e1;
+            --color-text-muted: #94a3b8;
+            --color-accent-1: #22c55e;
+            --color-accent-2: #22d3ee;
+            --color-accent-3: #eab308;
+            --color-glass-bg: rgba(15,23,42,0.72);
+            --color-glass-border: rgba(148,163,184,0.55);
+            --color-vignette: rgba(0,0,0,0.55);
+            --font-display: 'Instrument Serif', serif;
+            --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+    </style>
+    <style>
+        :root { --color-bg:#020617; --color-text:#e2e8f0; --glow-color-rgb:34,197,94; }
+        *,*::before,*::after{box-sizing:border-box}
+        html,body{margin:0;background:var(--color-bg)}
+        body{font-family:var(--font-body);color:var(--color-text);overflow:hidden;height:100vh;width:100vw;text-align:center}
+        .deck{width:100vw;height:100vh;position:relative}
+        .slide{position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle_at_top,var(--color-bg-deep),var(--color-bg));display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:scale(.96);transition:opacity .7s ease,transform .7s ease;pointer-events:none;overflow:hidden}
+        .slide.active{opacity:1;transform:scale(1);pointer-events:all}
+        .slide>.content{position:relative;z-index:2;width:100%;max-width:1120px;padding:clamp(1.5rem,4vw,4rem);margin:0 auto}
+        .nav-controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:100;background:rgba(15,23,42,.92);backdrop-filter:blur(14px);padding:8px 22px;border-radius:999px;border:1px solid var(--color-glass-border)}
+        .nav-btn{width:38px;height:38px;border:none;background:rgba(15,23,42,.6);color:var(--color-accent-1);border-radius:999px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}
+        .nav-btn:hover{background:rgba(148,163,184,.4);transform:translateY(-1px)}
+        .slide-dots{display:flex;gap:8px}
+        .slide-dots .dot{width:9px;height:9px;border-radius:999px;background:rgba(148,163,184,.45);cursor:pointer;transition:background .2s,transform .2s}
+        .slide-dots .dot.active{background:var(--color-accent-1);transform:scale(1.3)}
+        .slide-counter{font-size:.75rem;color:var(--color-text-muted);min-width:46px;text-align:center}
+        .reveal{opacity:0;transform:translateY(18px)}
+        @keyframes float-slow{0%{transform:translate(0,0) scale(1)}25%{transform:translate(70px,-60px) scale(1.1)}50%{transform:translate(-40px,40px) scale(.9)}75%{transform:translate(40px,10px) scale(1.08)}100%{transform:translate(0,0) scale(1)}}
+        @keyframes float-drift{0%{transform:translate(0,0) scale(1) rotate(0)}33%{transform:translate(-40px,-50px) scale(1.1) rotate(2deg)}66%{transform:translate(30px,30px) scale(.9) rotate(-2deg)}100%{transform:translate(0,0) scale(1) rotate(0)}}
+        .gradient-mesh{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+        .blob{position:absolute;border-radius:999px;filter:blur(80px);opacity:.13;animation:float-slow 16s ease-in-out infinite}
+        .blob:nth-child(2){animation:float-drift 20s ease-in-out infinite}
+        .blob:nth-child(3){animation:float-slow 26s ease-in-out infinite reverse}
+        .slide::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");background-repeat:repeat;background-size:260px 260px;mix-blend-mode:overlay;opacity:.05}
+        .slide::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse_at_center,transparent 54%,var(--color-vignette) 100%)}
+        .particle-canvas{position:absolute;inset:0;z-index:1}
+        .mouse-spotlight{position:fixed;inset:0;z-index:3;pointer-events:none}
+        .text-glow{ text-shadow:0 0 22px rgba(var(--glow-color-rgb),0.55),0 0 44px rgba(var(--glow-color-rgb),0.25);}
+        .stat-glow{ text-shadow:0 0 30px rgba(var(--glow-color-rgb),0.7),0 0 60px rgba(var(--glow-color-rgb),0.3);}
+        .heatmap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+        .heatmap-cell{padding:6px 8px;border-radius:.55rem;font-size:.75rem;text-align:center}
+        .gauge{width:140px;height:140px;border-radius:999px;background:radial-gradient(circle_at_30% 20%,rgba(248,250,252,.2),rgba(15,23,42,1));display:flex;align-items:center;justify-content:center;border:1px solid rgba(148,163,184,.6);box-shadow:0 0 40px rgba(34,197,94,.32);margin:0 auto}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+    </style>
+</head>
+<body class="bg-bg">
+<div class="mouse-spotlight"></div>
+<div class="deck">
+    <!-- SLIDE 1: tytuł -->
+    <div class="slide slide-1 active" data-slide="1">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:520px;height:520px;top:-140px;right:-120px;background:rgba(34,197,94,0.9);"></div>
+            <div class="blob" style="width:420px;height:420px;bottom:-160px;left:-120px;background:rgba(56,189,248,0.8);"></div>
+            <div class="blob" style="width:260px;height:260px;top:40%;left:18%;background:rgba(234,179,8,0.75);"></div>
+        </div>
+        <canvas class="particle-canvas"></canvas>
+        <div class="content text-center">
+            <div class="text-[115px] mb-6 animate-[float_3s_ease-in-out_infinite] drop-shadow-xl reveal">🛂</div>
+            <h1 class="font-display text-[clamp(2.6rem,5.5vw,4.6rem)] font-black bg-linear-to-br from-accent-1 via-accent-2 to-accent-1 bg-clip-text text-transparent tracking-tight mb-4 reveal">
+                Migracja uchodźców z Czech do Powiatu Nyskiego
+            </h1>
+            <p class="text-[clamp(0.95rem,1.5vw,1.4rem)] font-medium text-text-secondary tracking-[0.32em] uppercase mb-3 reveal">
+                Ujęcie operacyjne CIMIC i standardy UNHCR na pierwsze 72 godziny
+            </p>
+            <p class="text-sm text-text-muted max-w-2xl mx-auto reveal">
+                Scenariusz: napływ ok. 26&nbsp;000 uchodźców przez przejście w Głuchołazach oraz rola powiatu nyskiego,
+                władz lokalnych i komponentu CIMIC we wspieraniu działań UNHCR.
+            </p>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: sytuacja operacyjna -->
+    <div class="slide slide-2" data-slide="2">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-120px;right:-120px;background:rgba(56,189,248,0.8);"></div>
+            <div class="blob" style="width:320px;height:320px;bottom:-120px;left:-80px;background:rgba(34,197,94,0.85);"></div>
+        </div>
+        <div class="content">
+            <h2 class="font-display text-[clamp(2rem,4.2vw,3rem)] font-bold mb-3 reveal">
+                Sytuacja operacyjna i założenia scenariusza
+            </h2>
+            <p class="text-text-secondary text-[0.98rem] mb-2 reveal">
+                Rosyjskie natarcie na Czechy powoduje masowy exodus ludności cywilnej przez przejście w Głuchołazach
+                w kierunku powiatu nyskiego (25–26&nbsp;tys. osób, głównie kobiet i dzieci).
+            </p>
+            <p class="text-text-secondary text-[0.98rem] mb-6 reveal">
+                Rząd RP zezwala na niezwłoczne wpuszczenie uchodźców, powierzając wojewodzie opolskiemu oraz
+                staroście nyskiemu organizację przyjęcia, zakwaterowania i transportu przy wsparciu UNHCR, IOM i
+                komponentu CIMIC Wojska Polskiego.
+            </p>
+            <div class="grid grid-cols-2 gap-6 mt-2">
+                <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-2 mb-2">
+                        Kluczowe parametry scenariusza
+                    </p>
+                    <table class="w-full text-sm mx-auto">
+                        <tbody class="align-top">
+                        <tr class="border-b border-slate-700/60">
+                            <td class="py-1.5 px-2 text-text-muted">Planowana liczba uchodźców</td>
+                            <td class="py-1.5 px-2 font-semibold text-text-secondary">26&nbsp;000 osób</td>
+                        </tr>
+                        <tr class="border-b border-slate-700/60">
+                            <td class="py-1.5 px-2 text-text-muted">Horyzont planowania</td>
+                            <td class="py-1.5 px-2 font-semibold text-text-secondary">pierwsze 72 godziny</td>
+                        </tr>
+                        <tr class="border-b border-slate-700/60">
+                            <td class="py-1.5 px-2 text-text-muted">Główne przejście graniczne</td>
+                            <td class="py-1.5 px-2 font-semibold text-text-secondary">Głuchołazy</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2 text-text-muted">Dominująca grupa</td>
+                            <td class="py-1.5 px-2 font-semibold text-text-secondary">kobiety, dzieci, osoby wrażliwe</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-1 mb-2">
+                        Główne założenia CIMIC/UNHCR
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-text-secondary space-y-1.5 text-center">
+                        <li>Zapewnienie podstawowych warunków bytowych zgodnych ze standardami UNHCR/Sphere
+                            w ciągu pierwszych 72 godzin.
+                        </li>
+                        <li>Wykorzystanie maksymalne lokalnej bazy noclegowej i transportowej powiatu nyskiego.</li>
+                        <li>Budowa miasteczka namiotowego dla części populacji, której nie obejmą obiekty stałe.</li>
+                        <li>Ścisła koordynacja z wojewodą, RCB, służbami mundurowymi i partnerami międzynarodowymi.</li>
+                        <li>Priorytet dla grup szczególnie wrażliwych w zakresie zakwaterowania i opieki.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: cele UNHCR/CIMIC -->
+    <div class="slide slide-3" data-slide="3">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:380px;height:380px;top:-120px;right:-90px;background:rgba(34,197,94,0.9);"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-120px;left:-40px;background:rgba(56,189,248,0.85);"></div>
+        </div>
+        <div class="content">
+            <h2 class="font-display text-[clamp(2rem,4.1vw,2.9rem)] font-bold mb-3 reveal">
+                Cele działania UNHCR i komponentu CIMIC
+            </h2>
+            <p class="text-text-secondary text-[0.98rem] mb-2 reveal">
+                Placówka UNHCR, działając w partnerstwie z władzami lokalnymi i jednostkami CIMIC WP, odpowiada
+                za ocenę sytuacji, planowanie dyslokacji uchodźców i koordynację wsparcia międzynarodowego.
+            </p>
+            <p class="text-text-secondary text-[0.98rem] mb-6 reveal">
+                Działania muszą równoważyć imperatyw humanitarny (ratowanie życia, godność, ochrona)
+                z bezpieczeństwem, ładem publicznym i utrzymaniem ciągłości funkcjonowania powiatu.
+            </p>
+            <div class="grid grid-cols-2 gap-6 mt-2">
+                <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-2 mb-2">
+                        Kluczowe zadania UNHCR w Nysie
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-text-secondary space-y-1.5 text-center">
+                        <li>Ocena sytuacji, mapowanie zasobów lokalnych i identyfikacja luk zdolnościowych.</li>
+                        <li>Opracowanie koncepcji dyslokacji uchodźców w gminach powiatu nyskiego.</li>
+                        <li>Przygotowanie list potrzeb dla WFP, UNICEF, IOM i innych partnerów.</li>
+                        <li>Koordynacja minimalnych standardów wody, sanitariatów, żywności i schronienia.</li>
+                        <li>Wsparcie w organizacji spotkań sztabowych z władzami i służbami.</li>
+                    </ul>
+                </div>
+                <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-1 mb-2">
+                        Rola CIMIC Wojska Polskiego
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-text-secondary space-y-1.5 text-center">
+                        <li>Budowa miasteczka namiotowego, rozwinięcie infrastruktury wodno–sanitarnej.</li>
+                        <li>Wsparcie transportowe ciężkimi pojazdami i logistyką zapasów.</li>
+                        <li>Wzmocnienie ochrony granicy poza przejściami oficjalnymi przy zachowaniu prawa do azylu.</li>
+                        <li>Udział w centrum koordynacji z wojewodą, starostą i UNHCR.</li>
+                        <li>Wsparcie zabezpieczenia medycznego i technicznego działań.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: zdolności zakwaterowania wg gmin (bez wykresu) -->
+    <div class="slide slide-4" data-slide="4">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-130px;right:-110px;background:rgba(56,189,248,0.85);"></div>
+            <div class="blob" style="width:280px;height:280px;bottom:-110px;left:-60px;background:rgba(34,197,94,0.9);"></div>
+        </div>
+        <div class="content">
+            <h2 class="font-display text-[clamp(2rem,4.2vw,3rem)] font-bold mb-3 reveal">
+                Zdolności zakwaterowania w gminach powiatu nyskiego
+            </h2>
+            <p class="text-text-secondary text-[0.98rem] mb-2 reveal">
+                Powiat nyski dysponuje zinwentaryzowaną bazą obiektów zapewniającą łącznie 19&nbsp;490 miejsc
+                noclegowych i 19&nbsp;267 miejsc z wyżywieniem.
+            </p>
+            <p class="text-text-secondary text-[0.98rem] mb-5 reveal">
+                Największe zdolności przyjęcia uchodźców posiadają gminy Nysa, Głuchołazy, Skoroszyce oraz Otmuchów,
+                co determinuje kierunki dyslokacji w pierwszej dobie operacji.
+            </p>
+            <div class="grid grid-cols-2 gap-6 items-center">
+                <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-2 mb-2">
+                        Tabela – miejsca noclegowe i z wyżywieniem
+                    </p>
+                    <div class="overflow-hidden rounded-xl border border-slate-700/70 bg-slate-950/40">
+                        <table class="w-full text-[0.82rem] mx-auto">
+                            <thead class="bg-slate-900/80 text-text-muted">
+                            <tr>
+                                <th class="py-1.5 px-2 font-semibold">Gmina</th>
+                                <th class="py-1.5 px-2 font-semibold">Miejsca noclegowe</th>
+                                <th class="py-1.5 px-2 font-semibold">Miejsca z wyżywieniem</th>
+                            </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/80">
+                            <tr>
+                                <td class="py-1.5 px-2">Nysa</td>
+                                <td class="py-1.5 px-2">10&nbsp;000</td>
+                                <td class="py-1.5 px-2">10&nbsp;650</td>
+                            </tr>
+                            <tr>
+                                <td class="py-1.5 px-2">Głuchołazy</td>
+                                <td class="py-1.5 px-2">1&nbsp;933</td>
+                                <td class="py-1.5 px-2">2&nbsp;325</td>
+                            </tr>
+                            <tr>
+                                <td class="py-1.5 px-2">Skoroszyce</td>
+                                <td class="py-1.5 px-2">2&nbsp;170</td>
+                                <td class="py-1.5 px-2">1&nbsp;970</td>
+                            </tr>
+                            <tr>
+                                <td class="py-1.5 px-2">Otmuchów</td>
+                                <td class="py-1.5 px-2">1&nbsp;548</td>
+                                <td class="py-1.5 px-2">2&nbsp;200</td>
+                            </tr>
+                            <tr>
+                                <td class="py-1.5 px-2">Paczków</td>
+                                <td class="py-1.5 px-2">929</td>
+                                <td class="py-1.5 px-2">100</td>
+                            </tr>
+                            <tr>
+                                <td class="py-1.5 px-2">Łambinowice</td>
+                                <td class="py-1.5 px-2">540</td>
+                                <td class="py-1.5 px-2">502</td>
+                            </tr>
+                            <tr>
+                                <td class="py-1.5 px-2">Pakosławice</td>
+                                <td class="py-1.5 px-2">900</td>
+                                <td class="py-1.5 px-2">900</td>
+                            </tr>
+                            <tr>
+                                <td class="py-1.5 px-2">Kamiennik</td>
+                                <td class="py-1.5 px-2">140</td>
+                                <td class="py-1.5 px-2">190</td>
+                            </tr>
+                            <tr>
+                                <td class="py-1.5 px-2">Korfantów</td>
+                                <td class="py-1.5 px-2">1&nbsp;320</td>
+                                <td class="py-1.5 px-2">580</td>
+                            </tr>
+                            <tr class="bg-slate-900/80">
+                                <td class="py-1.5 px-2 font-semibold">RAZEM</td>
+                                <td class="py-1.5 px-2 font-semibold">19&nbsp;490</td>
+                                <td class="py-1.5 px-2 font-semibold">19&nbsp;267</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl flex flex-col justify-between reveal">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-1 mb-2">
+                            Kluczowe wnioski z tabeli
+                        </p>
+                        <ul class="list-disc list-inside text-[0.82rem] text-text-secondary space-y-1.5 text-center">
+                            <li>Gmina Nysa zapewnia ponad połowę całej bazy noclegowej powiatu.</li>
+                            <li>Głuchołazy, Skoroszyce i Otmuchów tworzą drugi rzut miejsc zakwaterowania.</li>
+                            <li>Mniejsze gminy pełnią rolę uzupełniającą w późniejszych fazach dyslokacji.</li>
+                            <li>Rozkład miejsc wymusza falową dyslokację – najpierw Nysa i Głuchołazy.</li>
+                            <li>Plan CIMIC musi uwzględnić lokalne ograniczenia wyżywienia w części gmin.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 grid grid-cols-2 gap-3 text-[0.8rem]">
+                        <div class="border border-accent-1/60 rounded-xl px-3 py-2 bg-slate-950/40">
+                            <div class="text-[0.7rem] text-text-muted uppercase tracking-[0.18em]">Miejsca noclegowe</div>
+                            <div class="text-lg font-semibold text-accent-1">19&nbsp;490</div>
+                        </div>
+                        <div class="border border-accent-2/60 rounded-xl px-3 py-2 bg-slate-950/40">
+                            <div class="text-[0.7rem] text-text-muted uppercase tracking-[0.18em]">Miejsca z wyżywieniem</div>
+                            <div class="text-lg font-semibold text-accent-2">19&nbsp;267</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: luka zakwaterowania -->
+    <div class="slide slide-5" data-slide="5">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:400px;height:400px;top:-120px;right:-110px;background:rgba(234,179,8,0.78);"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-120px;left:-70px;background:rgba(56,189,248,0.85);"></div>
+        </div>
+        <div class="content">
+            <h2 class="font-display text-[clamp(2rem,4.1vw,2.9rem)] font-bold mb-3 reveal">
+                Luka zakwaterowania i potrzeba miasteczka namiotowego
+            </h2>
+            <p class="text-text-secondary text-[0.98rem] mb-2 reveal">
+                Przy napływie 26&nbsp;000 uchodźców oraz dostępnych 19&nbsp;490 miejscach noclegowych powiat nyski
+                nie jest w stanie zakwaterować około 6&nbsp;510 osób w istniejących obiektach stałych.
+            </p>
+            <p class="text-text-secondary text-[0.98rem] mb-5 reveal">
+                Dla tej grupy konieczne jest rozwinięcie miasteczka namiotowego lub relokacja do innych regionów kraju
+                we współpracy z rządem i koleją.
+            </p>
+            <div class="bg-glass-bg border border-glass-border rounded-2xl p-6 shadow-lg backdrop-blur-xl max-w-xl mx-auto reveal">
+                <table class="w-full text-sm mx-auto">
+                    <tbody>
+                    <tr class="border-b border-slate-700/70">
+                        <td class="py-1.5 px-2 text-text-muted">Liczba uchodźców (planistyczna)</td>
+                        <td class="py-1.5 px-2 font-semibold text-text-secondary">26&nbsp;000</td>
+                    </tr>
+                    <tr class="border-b border-slate-700/70">
+                        <td class="py-1.5 px-2 text-text-muted">Dostępne miejsca noclegowe</td>
+                        <td class="py-1.5 px-2 font-semibold text-text-secondary">19&nbsp;490</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2 font-semibold text-text-muted">Brakujące miejsca</td>
+                        <td class="py-1.5 px-2 font-semibold text-accent-1">6&nbsp;510</td>
+                    </tr>
+                    </tbody>
+                </table>
+                <p class="text-[0.82rem] text-text-muted mt-3">
+                    Luka zakwaterowania odpowiada ok. 25&#37; całej populacji uchodźców i musi zostać pokryta poprzez
+                    miasteczko namiotowe lub transfery międzywojewódzkie.
+                </p>
+            </div>
+        </div>
+    </div>    <!-- SLIDE 6: standardy UNHCR/Sphere woda i sanitariaty (wersja pierwotna) -->
+    <div class="slide slide-6" data-slide="6">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:410px;height:410px;top:-130px;right:-110px;background:rgba(56,189,248,0.88);"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-110px;left:-70px;background:rgba(34,197,94,0.9);"></div>
+        </div>
+        <div class="content">
+            <h2 class="font-display text-[clamp(2rem,4.1vw,2.9rem)] font-bold mb-3 reveal">
+                Standardy UNHCR/Sphere: woda i sanitariaty
+            </h2>
+            <p class="text-text-secondary text-[0.98rem] mb-2 reveal">
+                UNHCR i projekt Sphere określają minimalne standardy w zakresie wody i gospodarki ściekowej,
+                które muszą zostać spełnione w obozach dla uchodźców.
+            </p>
+            <p class="text-text-secondary text-[0.98rem] mb-5 reveal">
+                Kluczowe parametry dotyczą m.in. ilości wody na osobę, liczby osób przypadających na jedno urządzenie
+                sanitarne oraz wymogów jakości wody pitnej.
+            </p>
+            <div class="grid grid-cols-[1.5fr,1.1fr] gap-6 items-center">
+                <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-2 mb-2">
+                        Tabela – wybrane standardy UNHCR/Sphere
+                    </p>
+                    <table class="w-full text-[0.8rem]">
+                        <thead class="bg-slate-900/80 text-text-muted">
+                        <tr>
+                            <th class="py-1.5 px-2 text-left font-semibold">Parametr</th>
+                            <th class="py-1.5 px-2 text-left font-semibold">Wymóg minimalny</th>
+                        </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80">
+                        <tr>
+                            <td class="py-1.5 px-2 text-left">Średnia ilość wody na osobę/dobę</td>
+                            <td class="py-1.5 px-2 text-left">≥ 20 litrów</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2 text-left">Liczba osób na 1 latrynę komunalną</td>
+                            <td class="py-1.5 px-2 text-left">≤ 20 osób</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2 text-left">Odległość do punktu poboru wody</td>
+                            <td class="py-1.5 px-2 text-left">≤ 200 m</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2 text-left">Liczba osób na 1 kran</td>
+                            <td class="py-1.5 px-2 text-left">80–100 osób</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2 text-left">Optymalna odległość latryny od schronienia</td>
+                            <td class="py-1.5 px-2 text-left">6–50 m</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2 text-left">Bakterie kałowe w wodzie na dystrybucji</td>
+                            <td class="py-1.5 px-2 text-left">0 na 100 ml</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2 text-left">Wolny chlor w wodzie zdezynfekowanej</td>
+                            <td class="py-1.5 px-2 text-left">0,2–0,5 mg/l</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-1 mb-2">
+                        Heatmap – kluczowe priorytety WASH
+                    </p>
+                    <div class="heatmap-grid mt-1">
+                        <div class="heatmap-cell" style="background:rgba(34,197,94,0.32);">
+                            <span>Bezpieczna woda&nbsp;pitna</span>
+                        </div>
+                        <div class="heatmap-cell" style="background:rgba(249,115,22,0.32);">
+                            <span>Dostępne sanitariaty</span>
+                        </div>
+                        <div class="heatmap-cell" style="background:rgba(239,68,68,0.35);">
+                            <span>Higiena i odpady</span>
+                        </div>
+                        <div class="heatmap-cell" style="background:rgba(56,189,248,0.32);">
+                            <span>Odległość i oświetlenie</span>
+                        </div>
+                        <div class="heatmap-cell" style="background:rgba(132,204,22,0.32);">
+                            <span>Monitorowanie&nbsp;jakości</span>
+                        </div>
+                        <div class="heatmap-cell" style="background:rgba(234,179,8,0.38);">
+                            <span>Bezpieczeństwo kobiet</span>
+                        </div>
+                    </div>
+                    <ul class="list-disc list-inside text-[0.8rem] text-text-secondary mt-3 space-y-1.5 text-left">
+                        <li>Wdrożenie standardów WASH ogranicza ryzyko epidemii chorób biegunkowych w obozie.</li>
+                        <li>Niezbędny jest stały nadzór SANEPID nad jakością wody i stanem sanitariatów.</li>
+                        <li>Oświetlenie dojść do latryn i punktów wodnych zwiększa bezpieczeństwo kobiet i dzieci.</li>
+                        <li>W planowaniu należy uwzględnić współpracę z UNICEF, IOM i wyspecjalizowanymi NGO.</li>
+                        <li>Standardy WASH powinny być wpisane w regulamin funkcjonowania miasteczka namiotowego.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- SLIDE 7: zapotrzebowanie na wodę -->
+    <div class="slide slide-7" data-slide="7">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-130px;right:-120px;background:rgba(56,189,248,0.88);"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-110px;left:-70px;background:rgba(34,197,94,0.9);"></div>
+        </div>
+        <div class="content">
+            <h2 class="font-display text-[clamp(2rem,4.1vw,2.9rem)] font-bold mb-3 reveal">
+                Zapotrzebowanie na wodę – pierwsze 72 godziny
+            </h2>
+            <p class="text-text-secondary text-[0.98rem] mb-2 reveal">
+                Dla populacji 26&nbsp;000 uchodźców przy standardzie 20&nbsp;litrów wody na osobę/dobę dzienne
+                zapotrzebowanie wynosi 520&nbsp;000&nbsp;litrów, a w ciągu 72&nbsp;godzin 1&nbsp;560&nbsp;000&nbsp;litrów.
+            </p>
+            <p class="text-text-secondary text-[0.98rem] mb-5 reveal">
+                Pokrycie tego zapotrzebowania wymaga wykorzystania lokalnej sieci wodociągowej, dziewięciu cystern
+                MPWiK oraz ewentualnych dostaw wody butelkowanej i zbiorników polowych.
+            </p>
+            <div class="grid grid-cols-2 gap-6 items-center">
+                <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-2 mb-2">
+                        Kluczowe wielkości zapotrzebowania na wodę
+                    </p>
+                    <table class="w-full text-[0.82rem] mx-auto">
+                        <tbody class="align-top">
+                        <tr>
+                            <td class="py-1.5 px-2 text-text-muted">Liczba uchodźców</td>
+                            <td class="py-1.5 px-2 font-semibold text-text-secondary">26&nbsp;000 osób</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2 text-text-muted">Standard wody na osobę/dobę</td>
+                            <td class="py-1.5 px-2 font-semibold text-text-secondary">20&nbsp;l/osobę/dobę</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2 text-text-muted">Dzienne zapotrzebowanie</td>
+                            <td class="py-1.5 px-2 font-semibold text-text-secondary">520&nbsp;000&nbsp;l/dobę</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2 font-semibold text-text-muted">Zapotrzebowanie w 72&nbsp;godziny</td>
+                            <td class="py-1.5 px-2 font-semibold text-accent-1">1&nbsp;560&nbsp;000&nbsp;l</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-[0.78rem] text-text-muted mt-3">
+                        Cysterny MPWiK (9 pojazdów po 3&nbsp;000&nbsp;l) przy czterech rotacjach/dobę mogą dostarczyć
+                        ok. 108&nbsp;000&nbsp;litrów dziennie, co stanowi uzupełnienie sieci wodociągowej.
+                    </p>
+                </div>
+                <div class="flex flex-col items-center gap-4 reveal">
+                    <div class="gauge">
+                        <div class="gauge-inner">
+                            <div class="text-center">
+                                <div class="text-xs uppercase tracking-[0.26em] text-text-muted mb-1">Pokrycie przez cysterny</div>
+                                <div class="text-2xl font-extrabold text-accent-1 stat-glow">≈ 21&#37;</div>
+                                <div class="text-[0.75rem] text-text-secondary mt-0.5">dziennego zapotrzebowania</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-[0.8rem] text-text-secondary max-w-sm">
+                        Sieć wodociągowa pozostaje głównym źródłem wody, a cysterny pełnią rolę wsparcia dla miasteczka
+                        namiotowego i obszarów o słabszej infrastrukturze.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: potrzeby sanitarne -->
+    <div class="slide slide-8" data-slide="8">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:410px;height:410px;top:-130px;right:-110px;background:rgba(34,197,94,0.92);"></div>
+            <div class="blob" style="width:270px;height:270px;bottom:-110px;left:-70px;background:rgba(56,189,248,0.85);"></div>
+        </div>
+        <div class="content">
+            <h2 class="font-display text-[clamp(2rem,4.1vw,2.9rem)] font-bold mb-3 reveal">
+                Potrzeby sanitarne – latryny i higiena
+            </h2>
+            <p class="text-text-secondary text-[0.98rem] mb-2 reveal">
+                Standard UNHCR/Sphere (20 osób na jedną latrynę) oznacza dla 26&nbsp;000 uchodźców konieczność
+                zapewnienia około 1&nbsp;300 funkcjonalnych toalet.
+            </p>
+            <p class="text-text-secondary text-[0.98rem] mb-5 reveal">
+                Latryny muszą być rozmieszczone w odległości 6–50&nbsp;m od miejsc zakwaterowania i odpowiednio
+                oświetlone, aby ograniczyć ryzyka bezpieczeństwa, zwłaszcza dla kobiet i dzieci.
+            </p>
+            <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl max-w-xl mx-auto reveal">
+                <table class="w-full text-[0.82rem] mx-auto">
+                    <tbody>
+                    <tr>
+                        <td class="py-1.5 px-2 text-text-muted">Standard osób na 1 latrynę</td>
+                        <td class="py-1.5 px-2 font-semibold text-text-secondary">20&nbsp;osób/latrynę</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2 text-text-muted">Liczba uchodźców</td>
+                        <td class="py-1.5 px-2 font-semibold text-text-secondary">26&nbsp;000&nbsp;osób</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2 font-semibold text-text-muted">Wymagana liczba latryn</td>
+                        <td class="py-1.5 px-2 font-semibold text-accent-1">≈ 1&nbsp;300 sztuk</td>
+                    </tr>
+                    </tbody>
+                </table>
+                <p class="text-[0.78rem] text-text-muted mt-3">
+                    Infrastruktura budynkowa powiatu pokryje jedynie część potrzeb; konieczne jest użycie toalet
+                    przenośnych, kontenerów sanitarnych oraz modułów polowych rozwijanych przez wojsko.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: zapotrzebowanie żywnościowe -->
+    <div class="slide slide-9" data-slide="9">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-130px;right:-120px;background:rgba(234,179,8,0.85);"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-110px;left:-70px;background:rgba(34,197,94,0.9);"></div>
+        </div>
+        <div class="content">
+            <h2 class="font-display text-[clamp(2rem,4.1vw,2.9rem)] font-bold mb-3 reveal">
+                Zapotrzebowanie żywnościowe na 72 godziny
+            </h2>
+            <p class="text-text-secondary text-[0.98rem] mb-2 reveal">
+                Minimalne dzienne zapotrzebowanie energetyczne przyjmuje się na poziomie ok. 2&nbsp;100&nbsp;kcal na osobę;
+                dla 26&nbsp;000 uchodźców oznacza to ok. 54,6&nbsp;mln&nbsp;kcal/dobę oraz 163,8&nbsp;mln&nbsp;kcal w 72&nbsp;godziny.
+            </p>
+            <p class="text-text-secondary text-[0.98rem] mb-5 reveal">
+                Zaopatrzenie żywnościowe opiera się na kuchniach szkolnych i hotelowych w gminach o największych
+                zdolnościach oraz na systemie racji żywnościowych dla osób w miasteczku namiotowym.
+            </p>
+            <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl max-w-xl mx-auto reveal">
+                <table class="w-full text-[0.82rem] mx-auto">
+                    <tbody>
+                    <tr>
+                        <td class="py-1.5 px-2 text-text-muted">Liczba uchodźców</td>
+                        <td class="py-1.5 px-2 font-semibold text-text-secondary">26&nbsp;000 osób</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2 text-text-muted">Standard energetyczny</td>
+                        <td class="py-1.5 px-2 font-semibold text-text-secondary">2&nbsp;100&nbsp;kcal/osobę/dobę</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2 text-text-muted">Dzienne zapotrzebowanie</td>
+                        <td class="py-1.5 px-2 font-semibold text-text-secondary">≈ 54,6&nbsp;mln&nbsp;kcal</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2 font-semibold text-text-muted">Zapotrzebowanie w 72&nbsp;godziny</td>
+                        <td class="py-1.5 px-2 font-semibold text-accent-1">≈ 163,8&nbsp;mln&nbsp;kcal</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: zasoby transportowe (bez wykresu) -->
+    <div class="slide slide-10" data-slide="10">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-130px;right:-120px;background:rgba(56,189,248,0.9);"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-110px;left:-70px;background:rgba(34,197,94,0.9);"></div>
+        </div>
+        <div class="content">
+            <h2 class="font-display text-[clamp(2rem,4.1vw,2.9rem)] font-bold mb-3 reveal">
+                Zasoby transportowe i przepustowość ewakuacyjna
+            </h2>
+            <p class="text-text-secondary text-[0.98rem] mb-2 reveal">
+                Flota ok. 33 autobusów MZK o średniej pojemności 40 osób oraz dodatkowe autokary i busy pozwalają na
+                jednorazowe przemieszczenie ok. 1&nbsp;320&nbsp;osób, co przy czterech rotacjach daje 5&nbsp;280&nbsp;osób/dobę.
+            </p>
+            <p class="text-text-secondary text-[0.98rem] mb-5 reveal">
+                Do tego dochodzą ciężarówki JELCZ do transportu sprzętu oraz pojazdy specjalne dla osób z
+                niepełnosprawnościami, co wymaga precyzyjnego planu priorytetyzacji tras.
+            </p>
+            <div class="grid grid-cols-2 gap-6 items-center">
+                <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-2 mb-2">
+                        Wybrane środki transportu starosty nyskiego
+                    </p>
+                    <table class="w-full text-[0.8rem] mx-auto">
+                        <thead class="bg-slate-900/80 text-text-muted">
+                        <tr>
+                            <th class="py-1.5 px-2 font-semibold">Środek transportu</th>
+                            <th class="py-1.5 px-2 font-semibold">Liczba</th>
+                            <th class="py-1.5 px-2 font-semibold">Pojemność jednostkowa</th>
+                        </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80">
+                        <tr>
+                            <td class="py-1.5 px-2">Autobusy MZK (różne typy)</td>
+                            <td class="py-1.5 px-2">33</td>
+                            <td class="py-1.5 px-2">ok. 40 osób</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2">Autokary Scania</td>
+                            <td class="py-1.5 px-2">2</td>
+                            <td class="py-1.5 px-2">ok. 50 osób</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2">Busy Mercedes Sprinter</td>
+                            <td class="py-1.5 px-2">3</td>
+                            <td class="py-1.5 px-2">ok. 15 osób</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2">Samochody ciężarowe JELCZ 442.32</td>
+                            <td class="py-1.5 px-2">9</td>
+                            <td class="py-1.5 px-2">4&nbsp;t ładunku</td>
+                        </tr>
+                        <tr>
+                            <td class="py-1.5 px-2">Karetki</td>
+                            <td class="py-1.5 px-2">9</td>
+                            <td class="py-1.5 px-2">—</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-1 mb-4">
+                        Kluczowe parametry przepustowości – forma graficzna
+                    </p>
+                    <div class="grid grid-cols-1 gap-4 max-w-xs mx-auto">
+                        <div class="border border-accent-1/70 rounded-2xl px-4 py-3 bg-slate-950/40 flex items-center gap-3">
+                            <div class="text-3xl">🚌</div>
+                            <div>
+                                <div class="text-[0.7rem] text-text-muted uppercase tracking-[0.18em]">Jednorazowa zdolność przewozowa</div>
+                                <div class="text-2xl font-extrabold text-accent-1">1&nbsp;320 osób</div>
+                            </div>
+                        </div>
+                        <div class="border border-accent-2/70 rounded-2xl px-4 py-3 bg-slate-950/40 flex items-center gap-3">
+                            <div class="text-3xl">♻️</div>
+                            <div>
+                                <div class="text-[0.7rem] text-text-muted uppercase tracking-[0.18em]">Zdolność przy 4 rotacjach/dobę</div>
+                                <div class="text-2xl font-extrabold text-accent-2">5&nbsp;280 osób/dobę</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: punkt recepcyjny -->
+    <div class="slide slide-11" data-slide="11">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:410px;height:410px;top:-130px;right:-110px;background:rgba(56,189,248,0.88);"></div>
+            <div class="blob" style="width:270px;height:270px;bottom:-110px;left:-70px;background:rgba(34,197,94,0.9);"></div>
+        </div>
+        <div class="content">
+            <h2 class="font-display text-[clamp(2rem,4.1vw,2.9rem)] font-bold mb-3 reveal">
+                Punkt recepcyjny przy granicy – skład i funkcje
+            </h2>
+            <p class="text-text-secondary text-[0.98rem] mb-2 reveal">
+                W pobliżu przejścia granicznego w Głuchołazach należy utworzyć punkt recepcyjny z udziałem kluczowych
+                służb, władz i partnerów, zapewniający obsługę napływającej fali uchodźców.
+            </p>
+            <p class="text-text-secondary text-[0.98rem] mb-5 reveal">
+                Struktura punktu musi obejmować moduły ewidencyjne, medyczne, informacyjne, psychologiczne, żywieniowe
+                oraz logistyczne, z zapewnieniem bezpieczeństwa i porządku publicznego.
+            </p>
+            <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-2 mb-2">
+                    Kluczowe podmioty w punkcie recepcyjnym
+                </p>
+                <table class="w-full text-[0.8rem] mx-auto">
+                    <thead class="bg-slate-900/80 text-text-muted">
+                    <tr>
+                        <th class="py-1.5 px-2 font-semibold">Podmiot</th>
+                        <th class="py-1.5 px-2 font-semibold">Główne zadania</th>
+                    </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/80">
+                    <tr>
+                        <td class="py-1.5 px-2">Policja</td>
+                        <td class="py-1.5 px-2">Bezpieczeństwo, kierowanie ruchem, wsparcie ewidencji uchodźców.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">Straż Pożarna</td>
+                        <td class="py-1.5 px-2">Zabezpieczenie pożarowe, wsparcie techniczne na żądanie.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">MZK</td>
+                        <td class="py-1.5 px-2">Organizacja transportu autobusowego do gmin i obiektów.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">MPWiK</td>
+                        <td class="py-1.5 px-2">Dostawy wody cysternami, wsparcie sieci wodociągowej.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">Służba zdrowia</td>
+                        <td class="py-1.5 px-2">Segregacja medyczna, pierwsza pomoc, transport do szpitali.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">SANEPID</td>
+                        <td class="py-1.5 px-2">Nadzór nad jakością wody i warunkami sanitarnymi.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">Straż Miejska</td>
+                        <td class="py-1.5 px-2">Wsparcie porządku publicznego, informowanie ludności.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">Przedstawiciel kolei</td>
+                        <td class="py-1.5 px-2">Organizacja ewentualnych transportów kolejowych.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">CIMIC/wojsko</td>
+                        <td class="py-1.5 px-2">Budowa miasteczka, wsparcie logistyczne, ochrona granicy.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: organizacje międzynarodowe -->
+    <div class="slide slide-12" data-slide="12">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-130px;right:-120px;background:rgba(34,197,94,0.9);"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-110px;left:-70px;background:rgba(56,189,248,0.85);"></div>
+        </div>
+        <div class="content">
+            <h2 class="font-display text-[clamp(2rem,4.1vw,2.9rem)] font-bold mb-3 reveal">
+                Współpraca z organizacjami międzynarodowymi i NGO
+            </h2>
+            <p class="text-text-secondary text-[0.98rem] mb-2 reveal">
+                Skala operacji przekracza wyłącznie lokalne możliwości powiatu, dlatego kluczowa jest współpraca
+                z organizacjami międzynarodowymi i pozarządowymi.
+            </p>
+            <p class="text-text-secondary text-[0.98rem] mb-5 reveal">
+                UNHCR pełni rolę koordynującą na poziomie humanitarnym, angażując WFP, UNICEF, IOM, PCK oraz lokalne
+                NGO w poszczególne sektory działań.
+            </p>
+            <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-2 mb-2">
+                    Główne organizacje wsparcia i ich domeny
+                </p>
+                <table class="w-full text-[0.8rem] mx-auto">
+                    <thead class="bg-slate-900/80 text-text-muted">
+                    <tr>
+                        <th class="py-1.5 px-2 font-semibold">Organizacja</th>
+                        <th class="py-1.5 px-2 font-semibold">Główny obszar wsparcia</th>
+                    </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/80">
+                    <tr>
+                        <td class="py-1.5 px-2">UNHCR</td>
+                        <td class="py-1.5 px-2">Koordynacja ochrony uchodźców, standardy obozowe, ochrona prawna.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">WFP</td>
+                        <td class="py-1.5 px-2">Bezpieczeństwo żywnościowe, racje żywnościowe, logistyka żywności.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">UNICEF</td>
+                        <td class="py-1.5 px-2">Woda, sanitariaty, higiena (WASH), ochrona dzieci.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">IOM</td>
+                        <td class="py-1.5 px-2">Zarządzanie przepływami migracyjnymi, relokacja, monitoring.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">PCK i lokalne NGO</td>
+                        <td class="py-1.5 px-2">Wsparcie wolontariackie, pomoc rzeczowa, punkty posiłków.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: zarys działania 72h -->
+    <div class="slide slide-13" data-slide="13">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-130px;right:-120px;background:rgba(56,189,248,0.9);"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-110px;left:-70px;background:rgba(34,197,94,0.9);"></div>
+        </div>
+        <div class="content">
+            <h2 class="font-display text-[clamp(2rem,4.1vw,2.9rem)] font-bold mb-3 reveal">
+                Zarys sposobu działania – pierwsze 72 godziny
+            </h2>
+            <p class="text-text-secondary text-[0.98rem] mb-2 reveal">
+                Plan działania dzieli się na trzy przedziały czasowe (0–24&nbsp;h, 24–48&nbsp;h, 48–72&nbsp;h), z różnymi
+                priorytetami operacyjnymi w każdym z nich.
+            </p>
+            <p class="text-text-secondary text-[0.98rem] mb-5 reveal">
+                Celem jest szybkie przejście od reagowania kryzysowego do stabilizacji systemu wsparcia, przy
+                jednoczesnym rozpoczęciu planowania relokacji i integracji.
+            </p>
+            <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl max-w-3xl mx-auto reveal">
+                <table class="w-full text-[0.8rem] mx-auto">
+                    <thead class="bg-slate-900/80 text-text-muted">
+                    <tr>
+                        <th class="py-1.5 px-2 font-semibold">Okres</th>
+                        <th class="py-1.5 px-2 font-semibold">Priorytety</th>
+                    </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/80">
+                    <tr>
+                        <td class="py-1.5 px-2">0–24&nbsp;h</td>
+                        <td class="py-1.5 px-2">Uruchomienie punktu recepcyjnego, rejestracja, segregacja medyczna,
+                            pierwsze transporty do gmin, wstępne punkty wody i żywności.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">24–48&nbsp;h</td>
+                        <td class="py-1.5 px-2">Pełne wykorzystanie bazy budynkowej, rozwinięcie pierwszych sektorów
+                            miasteczka namiotowego, stabilizacja dostaw wody, żywności i sanitariatów.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1.5 px-2">48–72&nbsp;h</td>
+                        <td class="py-1.5 px-2">Stabilizacja systemu wsparcia, pełne objęcie populacji standardami,
+                            planowanie relokacji i integracji długoterminowej.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14: podsumowanie -->
+    <div class="slide slide-14" data-slide="14">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:440px;height:440px;top:-140px;right:-130px;background:rgba(34,197,94,0.95);"></div>
+            <div class="blob" style="width:280px;height:280px;bottom:-120px;left:-80px;background:rgba(56,189,248,0.88);"></div>
+        </div>
+        <canvas class="particle-canvas"></canvas>
+        <div class="content text-center">
+            <h2 class="font-display text-[clamp(2.3rem,4.8vw,3.6rem)] font-bold mb-4 reveal">
+                Kluczowe wnioski dla działań CIMIC <br> w Powiecie Nyskim
+            </h2>
+            <p class="text-text-secondary text-[0.98rem] max-w-3xl mx-auto mb-5 reveal">
+                Scenariusz napływu 26&nbsp;000 uchodźców wymaga ścisłej synchronizacji potencjału powiatu nyskiego,
+                struktur wojskowych i partnerów międzynarodowych, przy nieprzekraczalnych standardach UNHCR/Sphere.
+            </p>
+            <div class="grid grid-cols-2 gap-6 max-w-4xl mx-auto text-left">
+                <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-2 mb-2 text-center">
+                        Najważniejsze punkty operacyjne
+                    </p>
+                    <ul class="list-disc list-inside text-[0.86rem] text-text-secondary space-y-1.5 text-center">
+                        <li>Luka zakwaterowania 6&nbsp;510&nbsp;osób wymusza budowę miasteczka namiotowego i/lub relokację.</li>
+                        <li>Zapotrzebowanie na wodę 1,56&nbsp;mln&nbsp;l/72&nbsp;h wymaga łączenia sieci i cystern MPWiK.</li>
+                        <li>Wymagana liczba ok. 1&nbsp;300 latryn – intensywne użycie sanitariatów polowych i kontenerów.</li>
+                        <li>Logistyka transportu oparta na 33 autobusach MZK i wsparciu kolei oraz wojska.</li>
+                        <li>Punkt recepcyjny w Głuchołazach jest wąskim gardłem wymagającym precyzyjnego dowodzenia.</li>
+                    </ul>
+                </div>
+                <div class="bg-glass-bg border border-glass-border rounded-2xl p-5 shadow-lg backdrop-blur-xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent-1 mb-2 text-center">
+                        Znaczenie dla szkolenia CIMIC
+                    </p>
+                    <ul class="list-disc list-inside text-[0.86rem] text-text-secondary space-y-1.5 text-center">
+                        <li>Studium przypadku pozwala ćwiczyć planowanie międzysektorowe (WASH, zakwaterowanie,
+                            logistyka, ochrona).</li>
+                        <li>Umożliwia praktyczne przełożenie standardów UNHCR/Sphere na wymierne liczby i tabele.</li>
+                        <li>Podkreśla rolę CIMIC jako łącznika między wojskiem a administracją cywilną i NGO.</li>
+                        <li>Wymaga stosowania procedur sztabowych, matryc zadań i kalkulacji zapasów.</li>
+                        <li>Stanowi dobry scenariusz do gier decyzyjnych i ćwiczeń typu table-top na zajęciach z CIMIC.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nav-controls">
+    <button class="nav-btn" onclick="changeSlide(-1)">&#8249;</button>
+    <div class="slide-dots" id="dots"></div>
+    <button class="nav-btn" onclick="changeSlide(1)">&#8250;</button>
+    <span class="slide-counter" id="counter">1 / 14</span>
+</div>
+
+<script>
+    let current = 1;
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    const dotsContainer = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+
+    for (let i = 1; i <= total; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i === 1 ? ' active' : '');
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+    }
+
+    function goToSlide(n) {
+        const prev = document.querySelector('.slide.active');
+        const next = document.querySelector(`.slide[data-slide="${n}"]`);
+        if (prev) prev.classList.remove('active');
+        if (next) {
+            next.classList.add('active');
+            animateSlide(next);
+        }
+        current = n;
+        updateNav();
+    }
+
+    function changeSlide(dir) {
+        let next = current + dir;
+        if (next < 1) next = total;
+        if (next > total) next = 1;
+        goToSlide(next);
+    }
+
+    function updateNav() {
+        document.querySelectorAll('.dot').forEach((d, i) => {
+            d.classList.toggle('active', i + 1 === current);
+        });
+        counter.textContent = current + ' / ' + total;
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+            e.preventDefault();
+            changeSlide(1);
+        }
+        if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            changeSlide(-1);
+        }
+    });
+
+    // Nawigacja kółkiem myszy (scroll góra/dół)
+    let wheelLock = false;
+    document.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (wheelLock) return;
+        wheelLock = true;
+        const dir = e.deltaY > 0 ? 1 : -1;
+        changeSlide(dir);
+        setTimeout(() => { wheelLock = false; }, 450);
+    }, { passive: false });
+
+    function animateSlide(slide) {
+        slide.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transition = 'none';
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(18px)';
+            el.offsetHeight;
+            const delay = i * 0.08;
+            el.style.transition = `opacity 0.35s ease ${delay}s, transform 0.35s ease ${delay}s`;
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0px)';
+        });
+    }
+
+    document.addEventListener('mousemove', (e) => {
+        const spotlight = document.querySelector('.mouse-spotlight');
+        if (spotlight) {
+            const rgb = getComputedStyle(document.documentElement).getPropertyValue('--glow-color-rgb').trim() || '34,197,94';
+            spotlight.style.background = `radial-gradient(520px circle at ${e.clientX}px ${e.clientY}px, rgba(${rgb}, 0.08), transparent 40%)`;
+        }
+    });
+
+    (function() {
+        document.querySelectorAll('.particle-canvas').forEach(canvas => {
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            const count = 55;
+            const particles = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.3,
+                vy: (Math.random() - 0.5) * 0.3,
+                size: Math.random() * 2.4 + 0.8,
+                alpha: Math.random() * 0.35 + 0.1
+            }));
+            const rgb = getComputedStyle(document.documentElement).getPropertyValue('--glow-color-rgb').trim() || '34,197,94';
+            const [r, g, b] = rgb.split(',').map(Number);
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+                    if (p.y < 0) p.y = canvas.height;
+                    if (p.y > canvas.height) p.y = 0;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${r},${g},${b},${p.alpha})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        });
+    })();
+
+    animateSlide(document.querySelector('.slide.active'));
+</script>
+</body>
+</html>
